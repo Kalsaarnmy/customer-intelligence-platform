@@ -1,0 +1,11 @@
+# Dependensi runtime aplikasi (inilah yang dipasang Railway). Dependensi notebook dan pengujian ada di requirements-dev.txt.
+# Versi dikunci sama dengan saat model dilatih (lihat models/model_metadata.json).
+# File .pkl bergantung pada versi scikit-learn, jadi jangan diubah tanpa melatih ulang model.
+numpy==2.5.4
+pandas==3.0.6
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# Aplikasi
+streamlit==1.68.0
+plotly==7.2.0

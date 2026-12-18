@@ -1,0 +1,30 @@
+# Environment dan rahasia
+.venv/
+venv/
+analisis/.venv/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python / tools
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Data dan database lokal (dataset besar tidak dimasukkan ke Git)
+data/*.csv
+database/*.db
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+
+# Model custom hasil Data Upload (artifact milik pengguna, bukan bagian repositori).
+# Model terlatih bawaan models/model_kmeans.pkl dan model_metadata.json tetap dilacak.
+models/custom/

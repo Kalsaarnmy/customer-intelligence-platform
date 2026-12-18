@@ -1,0 +1,162 @@
+{
+  "nama_model": "CustomerIQ RFM K-Means",
+  "versi": "1.0.0",
+  "dilatih_pada_utc": "2026-12-09T08:43:00+00:00",
+  "dataset": "Online Retail (Kaggle, tunguz/online-retail), Des 2010 - Des 2011",
+  "fitur": [
+    "Recency",
+    "Frequency",
+    "Monetary"
+  ],
+  "satuan_fitur": {
+    "Recency": "hari sejak transaksi terakhir",
+    "Frequency": "jumlah invoice unik",
+    "Monetary": "total belanja (GBP)"
+  },
+  "catatan_recency": "Recency dihitung terhadap tanggal acuan 2011-12-10 saat pelatihan. Untuk data baru, hitung dari tanggal hari ini.",
+  "preprocessing": "B: log1p + Standard",
+  "n_clusters": 4,
+  "random_state": 42,
+  "n_pelanggan_latih": 4324,
+  "label_cluster": {
+    "2": "VIP",
+    "1": "Tidak aktif",
+    "0": "Setia",
+    "3": "Pemula aktif"
+  },
+  "catatan_label": "Nama segmen adalah label manual dari profil RFM, bukan keluaran K-Means.",
+  "metrik_validasi": {
+    "silhouette": 0.3368661742743487,
+    "davies_bouldin": 1.014826924170647,
+    "calinski_harabasz": 3352.7758536888373,
+    "stabilitas_ari": 0.9237047171441665,
+    "cluster_terkecil_persen": 16.304347826086957
+  },
+  "ambang_dekat_batas": 0.8,
+  "rentang_data_latih": {
+    "Recency": {
+      "min": 1.0,
+      "max": 374.0
+    },
+    "Frequency": {
+      "min": 1.0,
+      "max": 203.0
+    },
+    "Monetary": {
+      "min": 2.9,
+      "max": 278778.02
+    }
+  },
+  "profil_segmen": {
+    "VIP": {
+      "Pelanggan": 705,
+      "%Pelanggan": 16.3,
+      "Recency_mean": 12.43,
+      "Recency_med": 9.0,
+      "Frequency_mean": 13.64,
+      "Frequency_med": 10.0,
+      "Monetary_mean": 7657.53,
+      "Monetary_med": 3617.57,
+      "AvgQtyPerTx_med": 212.0,
+      "AvgBasket_med": 364.07,
+      "%Pendapatan": 64.64
+    },
+    "Setia": {
+      "Pelanggan": 1163,
+      "%Pelanggan": 26.9,
+      "Recency_mean": 69.54,
+      "Recency_med": 54.0,
+      "Frequency_mean": 4.11,
+      "Frequency_med": 4.0,
+      "Monetary_mean": 1683.88,
+      "Monetary_med": 1331.57,
+      "AvgQtyPerTx_med": 207.6,
+      "AvgBasket_med": 353.16,
+      "%Pendapatan": 23.45
+    },
+    "Pemula aktif": {
+      "Pelanggan": 875,
+      "%Pelanggan": 20.24,
+      "Recency_mean": 20.31,
+      "Recency_med": 19.0,
+      "Frequency_mean": 2.06,
+      "Frequency_med": 2.0,
+      "Monetary_mean": 519.85,
+      "Monetary_med": 447.68,
+      "AvgQtyPerTx_med": 138.0,
+      "AvgBasket_med": 225.36,
+      "%Pendapatan": 5.45
+    },
+    "Tidak aktif": {
+      "Pelanggan": 1581,
+      "%Pelanggan": 36.56,
+      "Recency_mean": 187.38,
+      "Recency_med": 183.0,
+      "Frequency_mean": 1.32,
+      "Frequency_med": 1.0,
+      "Monetary_mean": 341.22,
+      "Monetary_med": 290.34,
+      "AvgQtyPerTx_med": 123.0,
+      "AvgBasket_med": 220.1,
+      "%Pendapatan": 6.46
+    }
+  },
+  "versi_library": {
+    "python": "3.12.3",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  },
+  "sha256_model": "78c3ed3b6c044e24e04a111cfd1b76e00ce8c29b4e4b2876e4478716ee137d16",
+  "contoh_uji": [
+    {
+      "Recency": 11,
+      "Frequency": 2,
+      "Monetary": 300.83,
+      "segmen_diharapkan": "Pemula aktif"
+    },
+    {
+      "Recency": 11,
+      "Frequency": 2,
+      "Monetary": 259.05,
+      "segmen_diharapkan": "Pemula aktif"
+    },
+    {
+      "Recency": 5,
+      "Frequency": 14,
+      "Monetary": 6447.7,
+      "segmen_diharapkan": "VIP"
+    },
+    {
+      "Recency": 4,
+      "Frequency": 13,
+      "Monetary": 5298.48,
+      "segmen_diharapkan": "VIP"
+    },
+    {
+      "Recency": 73,
+      "Frequency": 5,
+      "Monetary": 1921.37,
+      "segmen_diharapkan": "Setia"
+    },
+    {
+      "Recency": 72,
+      "Frequency": 5,
+      "Monetary": 1908.25,
+      "segmen_diharapkan": "Setia"
+    },
+    {
+      "Recency": 263,
+      "Frequency": 1,
+      "Monetary": 237.07,
+      "segmen_diharapkan": "Tidak aktif"
+    },
+    {
+      "Recency": 261,
+      "Frequency": 1,
+      "Monetary": 251.21,
+      "segmen_diharapkan": "Tidak aktif"
+    }
+  ]
+}

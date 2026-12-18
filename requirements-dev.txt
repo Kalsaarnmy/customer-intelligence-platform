@@ -1,0 +1,14 @@
+# Pengembangan lokal: dependensi runtime + notebook analisis + pengujian.
+#   pip install -r requirements-dev.txt
+-r requirements.txt
+
+# Notebook analisis
+matplotlib
+seaborn
+scipy
+kagglehub
+jupyter
+ipykernel
+
+# Pengujian
+pytest
