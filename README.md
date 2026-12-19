@@ -263,3 +263,13 @@ CustomerIQ/
 - Recency model bawaan dihitung terhadap tanggal acuan 2011-12-10. Untuk data baru, acuan dihitung otomatis dari transaksi terakhir.
 - Model bawaan paling andal untuk data dengan skala dan perilaku serupa dengan data latih. Aplikasi memberi peringatan bila banyak pelanggan berada di luar rentang data latih; gunakan mode custom untuk kasus itu.
 - Mengolah dataset Online Retail penuh memakai sekitar 1,1 GB memori puncak, dan satu run yang menyimpan transaksi per baris menambah sekitar 48 MB ke database.
+
+
+## Author
+
+**Inanda Kalsa** · GitHub: [@Kalsaarnmy](https://github.com/Kalsaarnmy)
+
+
+## License
+
+Released under the [MIT License](LICENSE).

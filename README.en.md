@@ -265,3 +265,12 @@ CustomerIQ/
 - The built-in model's recency is computed against the reference date 2011-12-10. For new data, the reference date is derived automatically from the last transaction.
 - The built-in model is most reliable for data with a scale and behavior similar to the training data. The app warns when many customers fall outside the training range; use custom mode in that case.
 - Processing the full Online Retail dataset uses about 1.1 GB of peak memory, and one run that stores per-row transactions adds about 48 MB to the database.
+
+## Author
+
+**Inanda Kalsa** · GitHub: [@Kalsaarnmy](https://github.com/Kalsaarnmy)
+
+
+## License
+
+Released under the [MIT License](LICENSE).
