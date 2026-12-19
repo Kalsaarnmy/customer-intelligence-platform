@@ -108,17 +108,17 @@ Model terlatih bawaan (K = 4) pada **4.324 pelanggan** Online Retail:
 
 ```mermaid
 flowchart LR
-    A[CSV transaksi] --> B[Validasi &<br/>audit kualitas]
-    B --> C[Pembersihan<br/>duplikat, pembatalan,<br/>kode non-produk]
-    C --> D[Hitung RFM<br/>per pelanggan]
-    D --> E{Mode}
-    E -->|Model terlatih| F[Tetapkan cluster<br/>dengan model bawaan]
-    E -->|Model custom| G[Latih K-Means<br/>log1p + StandardScaler]
-    F --> H[(SQLite<br/>riwayat run)]
+    A["CSV transaksi"] --> B["Validasi & audit kualitas"]
+    B --> C["Pembersihan duplikat, pembatalan, kode non-produk"]
+    C --> D["Hitung RFM per pelanggan"]
+    D --> E{"Mode"}
+    E -->|Model terlatih| F["Tetapkan cluster dengan model bawaan"]
+    E -->|Model custom| G["Latih K-Means log1p + StandardScaler"]
+    F --> H[("SQLite riwayat run")]
     G --> H
-    G --> I[(Artifact model<br/>.pkl + .json)]
-    H --> J[Dashboard<br/>Overview · Segmentation<br/>Customer Analysis]
-    I --> K[Prediction]
+    G --> I[("Artifact model .pkl + .json")]
+    H --> J["Dashboard Overview · Segmentation · Customer Analysis"]
+    I --> K["Prediction"]
     H --> K
 ```
 
@@ -129,23 +129,23 @@ flowchart LR
 ```mermaid
 flowchart TB
     subgraph UI["Streamlit (app.py + pages/)"]
-        P1[Overview] --- P2[Segmentation] --- P3[Customer Analysis] --- P4[Prediction] --- P5[Data Upload]
+        P1["Overview"] --- P2["Segmentation"] --- P3["Customer Analysis"] --- P4["Prediction"] --- P5["Data Upload"]
     end
     subgraph Core["components/"]
-        PIPE[pipeline.py<br/>RFM & segmentasi]
-        DB[database.py<br/>SQLite]
-        MR[model_run.py<br/>pilih & verifikasi model]
-        CFG[config.py<br/>lokasi penyimpanan]
+        PIPE["pipeline.py RFM & segmentasi"]
+        DB["database.py SQLite"]
+        MR["model_run.py pilih & verifikasi model"]
+        CFG["config.py lokasi penyimpanan"]
     end
     subgraph Svc["backend/app/services/"]
-        PS[prediction_service.py]
+        PS["prediction_service.py"]
     end
     UI --> Core
     MR --> PS
     DB --> CFG
     MR --> CFG
-    CFG --> VOL[("CUSTOMERIQ_DATA_DIR<br/>(volume persisten)")]
-    PS --> BUN[("models/model_kmeans.pkl<br/>(di repositori)")]
+    CFG --> VOL[("CUSTOMERIQ_DATA_DIR (volume persisten)")]
+    PS --> BUN[("models/model_kmeans.pkl (di repositori)")]
 ```
 
 ## Teknologi
